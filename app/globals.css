@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode — cream off-white base with hijau KKN */
+    --background: 60 24% 97%;        /* #fafaf7 */
+    --foreground: 120 9% 11%;        /* #1a1f1a */
+    --card: 0 0% 100%;
+    --card-foreground: 120 9% 11%;
+    --primary: 91 56% 21%;           /* #2d5016 hijau klasik */
+    --primary-foreground: 60 24% 97%;
+    --secondary: 45 22% 92%;         /* #f0ede4 */
+    --secondary-foreground: 120 9% 11%;
+    --accent: 95 50% 33%;            /* #4a7c2a */
+    --accent-foreground: 60 24% 97%;
+    --muted: 45 17% 89%;             /* #e8e5dc */
+    --muted-foreground: 60 6% 40%;   /* #6b6b5f */
+    --border: 45 17% 85%;            /* #e0ddd2 */
+    --input: 45 17% 85%;
+    --ring: 91 56% 21%;
+    --success: 95 50% 33%;
+    --warning: 43 87% 38%;           /* #b8860b */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode */
+    --background: 120 12% 6%;        /* #0f1310 */
+    --foreground: 45 22% 89%;        /* #e8e5dc */
+    --card: 120 11% 10%;             /* #161b16 */
+    --card-foreground: 45 22% 89%;
+    --primary: 91 44% 44%;           /* #6b9f3f */
+    --primary-foreground: 120 12% 6%;
+    --secondary: 120 10% 12%;        /* #1a201a */
+    --secondary-foreground: 45 22% 89%;
+    --accent: 88 56% 52%;            /* #8bc34a */
+    --accent-foreground: 120 12% 6%;
+    --muted: 120 12% 14%;            /* #1f2620 */
+    --muted-foreground: 60 5% 58%;   /* #9a9a8f */
+    --border: 120 8% 18%;            /* #2a312a */
+    --input: 120 8% 18%;
+    --ring: 91 44% 44%;
+    --success: 88 56% 52%;
+    --warning: 43 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer utilities {
+  .dotted-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      hsl(var(--muted-foreground) / 0.18) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+  }
+  .radial-fade-mask {
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .glass {
+    @apply backdrop-blur-xl bg-background/70 border-b border-border/60;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
